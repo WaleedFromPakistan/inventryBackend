@@ -1,0 +1,15 @@
+    Auth
+
+POST /api/auth/register
+
+POST /api/auth/login
+
+    User
+
+GET /api/users/profile → logged in user
+
+GET /api/users → admin only
+
+PUT /api/users/:id → admin only
+
+
