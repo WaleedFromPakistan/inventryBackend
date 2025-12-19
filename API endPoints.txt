@@ -1,9 +1,20 @@
     Auth
 
-POST /api/auth/register
+POST /api/auth/register 
+===structure===
+{
+  "name": "Admin User",
+  "email": "admin@test.com",
+  "password": "admin123",
+  "role": "admin"
+}
 
 POST /api/auth/login
-
+===structure===
+{
+  "email": "admin@test.com",
+  "password": "admin123", 
+}
     User
 
 GET /api/users/profile → logged in user
