@@ -1,4 +1,6 @@
-    Auth
+====================================
+            Auth ✅
+====================================
 
 POST /api/auth/register 
 ===structure===
@@ -15,12 +17,18 @@ POST /api/auth/login
   "email": "admin@test.com",
   "password": "admin123", 
 }
-    User
+====================================
+            User ✅
+====================================
 
 GET /api/users/profile → logged in user
+    {  It take Bearer Token  }
 
-GET /api/users → admin only
+
+GET /api/users → admin only  
+    {  It take Bearer Token  }
 
 PUT /api/users/:id → admin only
+    {  It take User Id  }
 
 
