@@ -31,4 +31,52 @@ GET /api/users → admin only
 PUT /api/users/:id → admin only
     {  It take User Id  }
 
+====================================
+            Product 
+====================================
+GET /api/product/  {Get all products}
+
+POST /api/product → admin only  
+===structure===
+{
+  "name": "HP Wireless Key Board",
+  "sku": "HP-Key Board-001",
+  "description": "Wireless keyboard",
+  "category": "66b1aa111111111111111111",
+  "purchasePrice": 800,
+  "sellingPrice": 1200,
+  "quantity": 50,
+  "unit": "pcs",
+  "location": "Rack A1",
+  "lowStockThreshold": 10,
+  "supplier": "66b1bb222222222222222222",
+  "barcode": "8901234567891",
+  "expiryDate": "2026-12-31",
+  "image": "https://example.com/mouse.png"
+}
+
+
+GET /api/product/:id → {get product by Id} ❌
+PUT /api/product/:id → admin only {Update product details} 
+DELETE /api/product/:id → admin only  {Delete product}
+PATCH /api/product/:id/stock → admin only {update stock} ❌
+
+====================================
+            category ✅
+====================================
+GET /api/categories/  {Get all categories}
+
+POST /api/categories → admin only  
+===structure===
+{
+  
+  "name": "Electronics",
+  "description": "Electronic items and accessories"
+}
+
+GET /api/categories/:id → {get category by Id}
+PUT /api/categories/:id → admin only {Update category details} 
+DELETE /api/categories/:id → admin only  {Delete category}
+
+
 
