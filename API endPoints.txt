@@ -132,3 +132,48 @@ PUT /api/purchaseOrders/:id → admin only  {Update Purchase Order only pending 
 PATCH /api/purchaseOrders/:id/deliver → admin only  {Mark Purchase Order as deliverd}
 PATCH /api/purchaseOrders/:id/cancel → admin only {Mark Purchase Order as cancel} 
 
+
+====================================
+            Invoice ✅
+====================================
+GET /api/invoices/  {Get all Invoices}
+
+POST /api/invoices → admin and staff only  
+===structure===
+{
+  "invoiceNumber": "INV-1001",
+  "customerName": "Ahmed Ali",
+  "paymentMethod": "cash",
+  "products": [
+    {
+      "product": "66f1aa111111111111111111",
+      "quantity": 2,
+      "sellingPrice": 1500
+    },
+    {
+      "product": "66f1bb222222222222222222",
+      "quantity": 1,
+      "sellingPrice": 3000
+    }
+  ]
+}
+
+
+GET /api/invoices/:id → admin + staff only  {Get single Invoice only}
+PATCH /api/invoices/:id/pay → admin + staff only  {Mark Invoices as paid}
+PATCH /api/invoices/:id/cancel → admin + staff only {Mark Invoice as cancel} 
+
+
+====================================
+            Stock Movement ❌
+====================================
+GET /api/stockMovements/  {Get all stockMovements}
+
+POST /api/stockMovements/adjust → admin and staff only { Manually adjust Stock Movement }
+===structure===
+
+
+
+GET /api/stockMovements/:productId → admin + staff only  {Get product ledger}
+GET /api/stockMovements/report/stock → admin + staff only  {Generate stockMovements report daily/monthly/weekly}
+PATCH /api/stockMovements/profit-loss → admin + staff only {Generate stockMovements report profit and loss} 
