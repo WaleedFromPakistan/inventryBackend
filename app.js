@@ -34,6 +34,8 @@ app.use("/api/auth", require("./routes/auth.routes"));
 app.use("/api/users", require("./routes/user.routes"));
 app.use("/api/product", require("./routes/product.routes"))
 app.use("/api/categories", require("./routes/category.routes"));
+app.use("/api/vendors", require("./routes/vendor.routes"));
+
 
 // Health check route (optional but smart)
 app.get("/", (req, res) => {

@@ -32,7 +32,7 @@ PUT /api/users/:id → admin only
     {  It take User Id  }
 
 ====================================
-            Product 
+            Product ✅
 ====================================
 GET /api/product/  {Get all products}
 
@@ -56,10 +56,10 @@ POST /api/product → admin only
 }
 
 
-GET /api/product/:id → {get product by Id} ❌
+GET /api/product/:id → {get product by Id} 
 PUT /api/product/:id → admin only {Update product details} 
 DELETE /api/product/:id → admin only  {Delete product}
-PATCH /api/product/:id/stock → admin only {update stock} ❌
+PATCH /api/product/:id/stock → admin only {update stock} 
 
 ====================================
             category ✅
@@ -77,6 +77,27 @@ POST /api/categories → admin only
 GET /api/categories/:id → {get category by Id}
 PUT /api/categories/:id → admin only {Update category details} 
 DELETE /api/categories/:id → admin only  {Delete category}
+
+====================================
+            Vendors ✅
+====================================
+GET /api/vendors/  {Get all vendors}
+
+POST /api/vendors → admin only  
+===structure===
+{
+  "name": "Ali Khan",
+  "companyName": "Ali Traders",
+  "email": "ali@alitraders.com",
+  "phone": "+92-300-1234567",
+  "address": "Karachi, Pakistan",
+  "notes": "Electronics main supplier"
+}
+
+
+GET /api/vendors/:id → {get vendor by Id}
+PUT /api/vendors/:id → admin only {Update vendor details} 
+DELETE /api/vendors/:id → admin only  {Delete vendor}
 
 
 
