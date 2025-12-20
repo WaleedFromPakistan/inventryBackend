@@ -101,3 +101,34 @@ DELETE /api/vendors/:id → admin only  {Delete vendor}
 
 
 
+====================================
+            PurchaseOrder ✅
+====================================
+GET /api/purchaseOrders/  {Get all Purchase Orders}
+
+POST /api/purchaseOrders → admin only  
+===structure===
+{
+  "orderNumber": "PO-1002",
+  "vendor": "69466dd5d320b01f90adfcfe",
+  "expectedDeliveryDate": "2025-02-15",
+  "products": [
+    {
+      "product": "69463f35b05c33aa7ee603d5",
+      "quantity": 20,
+      "purchasePrice": 700
+    },
+    {
+      "product": "69463f35b05c33aa7ee603d5",
+      "quantity": 10,
+      "purchasePrice": 1200
+    }
+  ]
+}
+
+
+GET /api/purchaseOrders/:id → admin only  {Get single Purchase Order}
+PUT /api/purchaseOrders/:id → admin only  {Update Purchase Order only pending oders}
+PATCH /api/purchaseOrders/:id/deliver → admin only  {Mark Purchase Order as deliverd}
+PATCH /api/purchaseOrders/:id/cancel → admin only {Mark Purchase Order as cancel} 
+
