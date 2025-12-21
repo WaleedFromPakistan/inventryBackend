@@ -165,26 +165,12 @@ PATCH /api/invoices/:id/cancel → admin + staff only {Mark Invoice as cancel}
 
 
 ====================================
-            Stock Movement ✅
+            Dashboard Stats ✅
 ====================================
-GET /api/stockMovements/  {Get all stockMovements}
-
-POST /api/stockMovements/adjust → admin and staff only { Manually adjust Stock Movement }
-===structure===
-{
-  "productId": "69463ef4b05c33aa7ee603d1",
-  "type": "in",
-  "quantity": 50,
-  "referenceType": "purchase",
-  "referenceId": "6946cc6ada863507fd1678cf",
-  "referenceModel": "PurchaseOrder",
-  "previousStock": 100,
-  "newStock": 150,
-  "note": "Initial stock from vendor",
-  "performedBy": "69458d86eb2ef1cf6b23e9ae"
-}
+GET /api/dashboard/overwiew  admin and staff only
+POST /api/dashboard/rebuild → admin { This initailizes Dashboard } //Hit this API first to initailize dashboard
+GET /api/dashboard/profit-loss → admin {Generate profit-loss stats}
+GET /api/dashboard/top-linsights → admin {Generate top-insight stats} 
 
 
-GET /api/stockMovements/:productId → admin + staff only  {Get product ledger}
-GET /api/stockMovements/report/stock → admin + staff only  {Generate stockMovements report daily/monthly/weekly}
-PATCH /api/stockMovements/profit-loss → admin + staff only {Generate stockMovements report profit and loss} 
+

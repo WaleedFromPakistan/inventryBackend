@@ -38,6 +38,7 @@ app.use("/api/vendors", require("./routes/vendor.routes"));
 app.use("/api/purchaseOrders", require("./routes/purchaseOrder.routes"));
 app.use("/api/invoices", require("./routes/invoice.routes"));
 app.use("/api/stockMovements", require("./routes/stockMovement.routes"));
+app.use("/api/dashboard", require("./routes/dashboardStats.routes"));
 
 
 // Health check route (optional but smart)
