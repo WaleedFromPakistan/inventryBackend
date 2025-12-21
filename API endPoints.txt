@@ -165,13 +165,24 @@ PATCH /api/invoices/:id/cancel → admin + staff only {Mark Invoice as cancel}
 
 
 ====================================
-            Stock Movement ❌
+            Stock Movement ✅
 ====================================
 GET /api/stockMovements/  {Get all stockMovements}
 
 POST /api/stockMovements/adjust → admin and staff only { Manually adjust Stock Movement }
 ===structure===
-
+{
+  "productId": "69463ef4b05c33aa7ee603d1",
+  "type": "in",
+  "quantity": 50,
+  "referenceType": "purchase",
+  "referenceId": "6946cc6ada863507fd1678cf",
+  "referenceModel": "PurchaseOrder",
+  "previousStock": 100,
+  "newStock": 150,
+  "note": "Initial stock from vendor",
+  "performedBy": "69458d86eb2ef1cf6b23e9ae"
+}
 
 
 GET /api/stockMovements/:productId → admin + staff only  {Get product ledger}
