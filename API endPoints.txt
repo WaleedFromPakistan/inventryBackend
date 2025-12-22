@@ -31,6 +31,8 @@ GET /api/users → admin only
 PUT /api/users/:id → admin only
     {  It take User Id  }
 
+DELETE /api/users/:id → admin only
+
 ====================================
             Product ✅
 ====================================
