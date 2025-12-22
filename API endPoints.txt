@@ -168,9 +168,111 @@ PATCH /api/invoices/:id/cancel → admin + staff only {Mark Invoice as cancel}
             Dashboard Stats ✅
 ====================================
 GET /api/dashboard/overwiew  admin and staff only
+
+{
+  "topSellingProduct": {
+    "product": {
+      "_id": "6948186bb8184b86971dd5a8",
+      "name": "HP Lithium Battery 5000 mAh",
+      "sku": "HP-LITHIUM-001"
+    },
+    "quantity": 12
+  },
+  "topVendor": {
+    "vendor": {
+      "_id": "69466dd5d320b01f90adfcfe",
+      "name": "Sara Malik",
+      "companyName": "Malik Electronics"
+    },
+    "totalPurchase": 51500
+  },
+  "topCustomer": {
+    "customerName": "Maisam",
+    "totalSpent": 48000
+  },
+  "_id": "69486a57d54021b3020e82d0",
+  "totalProducts": 4,
+  "activeProducts": 2,
+  "totalCategories": 3,
+  "totalVendors": 3,
+  "totalStaff": 4,
+  "totalStockQuantity": 5571,
+  "lowStockCount": 1,
+  "stockToBeReceived": 0,
+  "totalInventoryValue": 6454900,
+  "totalSalesAmount": 79200,
+  "totalOrders": 5,
+  "pendingInvoices": 0,
+  "totalCost": 58800,
+  "totalProfit": 20400,
+  "updatedAt": "2025-12-22T11:52:02.976Z",
+  "__v": 0
+}
+
+
 POST /api/dashboard/rebuild → admin { This initailizes Dashboard } //Hit this API first to initailize dashboard
+
+{
+    "message": "Dashboard stats rebuilt successfully",
+  "payload": {
+    "totalProducts": 4,
+    "activeProducts": 2,
+    "totalCategories": 3,
+    "totalVendors": 3,
+    "totalStaff": 4,
+    "totalStockQuantity": 5571,
+    "lowStockCount": 1,
+    "stockToBeReceived": 0,
+    "totalInventoryValue": 6454900,
+    "totalSalesAmount": 79200,
+    "totalOrders": 5,
+    "pendingInvoices": 0,
+    "totalCost": 58800,
+    "totalProfit": 20400,
+    "topSellingProduct": {
+      "product": "6948186bb8184b86971dd5a8",
+      "quantity": 12
+    },
+    "topVendor": {
+      "vendor": "69466dd5d320b01f90adfcfe",
+      "totalPurchase": 51500
+    },
+    "topCustomer": {
+      "customerName": "Maisam",
+      "totalSpent": 48000
+    },
+    "updatedAt": "2025-12-22T11:52:02.976Z"
+  }
+}
+
 GET /api/dashboard/profit-loss → admin {Generate profit-loss stats}
-GET /api/dashboard/top-linsights → admin {Generate top-insight stats} 
 
+{
+  "revenue": 79200,
+  "cost": 58800,
+  "profit": 20400
+}
 
+GET /api/dashboard/top-insights → admin {Generate top-insight stats} 
+
+{
+  "topSellingProduct": {
+    "product": {
+      "_id": "6948186bb8184b86971dd5a8",
+      "name": "HP Lithium Battery 5000 mAh"
+    },
+    "quantity": 12
+  },
+  "topVendor": {
+    "vendor": {
+      "_id": "69466dd5d320b01f90adfcfe",
+      "companyName": "Malik Electronics"
+    },
+    "totalPurchase": 51500
+  },
+  "topCustomer": {
+    "customerName": "Maisam",
+    "totalSpent": 48000
+  }
+}
 
