@@ -7,9 +7,11 @@ const {
   getInvoiceById,
   markAsPaid,
   cancelInvoice,
+  updateInvoice
 } = require("../controller/invoice.controller");
 
 const { protect } = require("../middleware/auth.middleware");
+const { isAdmin } = require("../middleware/role.middleware");
 
 // ================= INVOICE ROUTES =================
 
@@ -27,5 +29,8 @@ router.patch("/:id/pay", protect, markAsPaid);
 
 // Cancel invoice
 router.patch("/:id/cancel", protect, cancelInvoice);
+
+// Edit invoice (Admin only, pending only)
+router.put("/:id", protect, isAdmin, updateInvoice);
 
 module.exports = router;

@@ -94,27 +94,30 @@ exports.updateProduct = async (req, res) => {
 };
 
 /**
- * ================= DELETE PRODUCT =================
- * Soft delete recommended
+ * ================= TOGGLE PRODUCT STATUS =================
+ * Admin only
+ * active ↔ inactive
  */
-exports.deleteProduct = async (req, res) => {
+exports.toggleProductStatus = async (req, res) => {
   try {
-    const product = await Product.findByIdAndUpdate(
-      req.params.id,
-      { status: "inactive" },
-      { new: true }
-    );
+    const product = await Product.findById(req.params.id);
 
     if (!product) {
       return res.status(404).json({ message: "Product not found" });
     }
 
+    product.status = product.status === "active" ? "inactive" : "active";
+    await product.save();
+
     res.json({
-      message: "Product deactivated successfully",
+      message: `Product ${
+        product.status === "active" ? "enabled" : "disabled"
+      } successfully`,
+      status: product.status,
     });
   } catch (error) {
     res.status(500).json({
-      message: "Failed to delete product",
+      message: "Failed to toggle product status",
       error: error.message,
     });
   }
@@ -147,6 +150,29 @@ exports.updateStock = async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Failed to update stock",
+      error: error.message,
+    });
+  }
+};
+
+/**
+ * ================= DELETE PRODUCT (HARD DELETE) =================
+ * Admin only
+ */
+exports.hardDeleteProduct = async (req, res) => {
+  try {
+    const product = await Product.findByIdAndDelete(req.params.id);
+
+    if (!product) {
+      return res.status(404).json({ message: "Product not found" });
+    }
+
+    res.json({
+      message: "Product permanently deleted",
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to delete product",
       error: error.message,
     });
   }

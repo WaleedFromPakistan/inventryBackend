@@ -61,6 +61,7 @@ POST /api/product → admin only
 GET /api/product/:id → {get product by Id} 
 PUT /api/product/:id → admin only {Update product details} 
 DELETE /api/product/:id → admin only  {Delete product}
+PATCH /api/product/:id/toggle-status → admin only {update stock}
 PATCH /api/product/:id/stock → admin only {update stock} 
 
 ====================================
@@ -162,6 +163,7 @@ POST /api/invoices → admin and staff only
 
 
 GET /api/invoices/:id → admin + staff only  {Get single Invoice only}
+PUT /api/invoices/:id  { Update invoice only if status is pending }
 PATCH /api/invoices/:id/pay → admin + staff only  {Mark Invoices as paid}
 PATCH /api/invoices/:id/cancel → admin + staff only {Mark Invoice as cancel} 
 

@@ -172,3 +172,60 @@ exports.cancelInvoice = async (req, res) => {
     });
   }
 };
+
+
+/**
+ * ================= EDIT INVOICE =================
+ * Admin only
+ * Only pending invoices can be edited
+ */
+exports.updateInvoice = async (req, res) => {
+  try {
+    const invoice = await Invoice.findById(req.params.id);
+
+    if (!invoice) {
+      return res.status(404).json({ message: "Invoice not found" });
+    }
+
+    // ❌ Paid or Cancelled invoices cannot be edited
+    if (invoice.status !== "pending") {
+      return res.status(400).json({
+        message: "Only pending invoices can be edited",
+      });
+    }
+
+    const { customerName, products, paymentMethod } = req.body;
+
+    let totalAmount = 0;
+
+    // Recalculate totals
+    const formattedProducts = products.map((item) => {
+      const subtotal = item.quantity * item.sellingPrice;
+      totalAmount += subtotal;
+
+      return {
+        product: item.product,
+        quantity: item.quantity,
+        sellingPrice: item.sellingPrice,
+        subtotal,
+      };
+    });
+
+    invoice.customerName = customerName ?? invoice.customerName;
+    invoice.products = formattedProducts;
+    invoice.totalAmount = totalAmount;
+    invoice.paymentMethod = paymentMethod ?? invoice.paymentMethod;
+
+    await invoice.save();
+
+    res.json({
+      message: "Invoice updated successfully",
+      invoice,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to update invoice",
+      error: error.message,
+    });
+  }
+};

@@ -6,7 +6,8 @@ const {
   getAllProducts,
   getProductById,
   updateProduct,
-  deleteProduct,
+  hardDeleteProduct,
+  toggleProductStatus,
   updateStock,
 } = require("../controller/product.controller");
 
@@ -27,8 +28,11 @@ router.get("/:id", protect, getProductById);
 // Update product (Admin)
 router.put("/:id", protect, isAdmin, updateProduct);
 
-// Delete product (Admin)
-router.delete("/:id", protect, isAdmin, deleteProduct);
+// Enable / Disable product
+router.patch("/:id/toggle-status", protect, isAdmin, toggleProductStatus);
+
+// Hard delete product
+router.delete("/:id", protect, isAdmin, hardDeleteProduct);
 
 // Update stock (Admin)
 router.patch("/:id/stock", protect, isAdmin, updateStock);
