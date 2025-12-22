@@ -135,9 +135,14 @@ exports.profitLossReport = async (req, res) => {
     let cost = 0;
 
     invoices.forEach((invoice) => {
-      invoice.products.forEach((item) => {
-        revenue += item.subtotal;
-        cost += item.quantity * item.product.purchasePrice;
+      invoice.products?.forEach((item) => {
+        // Revenue is safe
+        revenue += item.subtotal || 0;
+
+        // 🔒 Cost must be guarded
+        if (item.product && item.product.purchasePrice != null) {
+          cost += (item.quantity || 0) * item.product.purchasePrice;
+        }
       });
     });
 
@@ -153,3 +158,4 @@ exports.profitLossReport = async (req, res) => {
     });
   }
 };
+

@@ -37,7 +37,7 @@ exports.createCategory = async (req, res) => {
  */
 exports.getAllCategories = async (req, res) => {
   try {
-    const categories = await Category.find({ status: "active" }).sort({
+    const categories = await Category.find({}).sort({
       createdAt: -1,
     });
 

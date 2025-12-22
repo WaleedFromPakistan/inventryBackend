@@ -29,7 +29,7 @@ exports.createVendor = async (req, res) => {
  */
 exports.getAllVendors = async (req, res) => {
   try {
-    const vendors = await Vendor.find({ status: "active" }).sort({
+    const vendors = await Vendor.find({}).sort({
       createdAt: -1,
     });
 

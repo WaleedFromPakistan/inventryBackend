@@ -27,9 +27,14 @@ exports.rebuildDashboardStats = async (req, res) => {
     let lowStockCount = 0;
 
     products.forEach((p) => {
-      totalStockQuantity += p.quantity;
-      totalInventoryValue += p.quantity * p.purchasePrice;
-      if (p.quantity <= p.lowStockThreshold) lowStockCount++;
+      const quantity = p.quantity || 0;
+      const purchasePrice = p.purchasePrice ?? 0;
+      const lowStockThreshold = p.lowStockThreshold ?? 0;
+
+      totalStockQuantity += quantity;
+      totalInventoryValue += quantity * purchasePrice;
+
+      if (quantity <= lowStockThreshold) lowStockCount++;
     });
 
     // ===== PURCHASE (PENDING STOCK) =====
@@ -37,39 +42,43 @@ exports.rebuildDashboardStats = async (req, res) => {
 
     let stockToBeReceived = 0;
     pendingPOs.forEach((po) => {
-      po.products.forEach((item) => {
-        stockToBeReceived += item.quantity;
+      po.products?.forEach((item) => {
+        stockToBeReceived += item.quantity || 0;
       });
     });
 
     // ===== SALES =====
     const paidInvoices = await Invoice.find({ status: "paid" }).populate(
-      "products.product",
-      "purchasePrice"
+      "products.product"
     );
 
     let totalSalesAmount = 0;
     let totalCost = 0;
-    let totalOrders = paidInvoices.length;
+    const totalOrders = paidInvoices.length;
 
     const customerMap = {};
     const productMap = {};
 
     paidInvoices.forEach((invoice) => {
-      totalSalesAmount += invoice.totalAmount;
+      totalSalesAmount += invoice.totalAmount || 0;
 
-      invoice.products.forEach((item) => {
-        totalCost += item.quantity * item.product.purchasePrice;
+      invoice.products?.forEach((item) => {
+        // 🔒 SAFE COST CALCULATION
+        if (item.product && item.product.purchasePrice != null) {
+          totalCost += (item.quantity || 0) * item.product.purchasePrice;
 
-        // Top product
-        productMap[item.product._id] =
-          (productMap[item.product._id] || 0) + item.quantity;
+          // Top product
+          const productId = item.product._id.toString();
+          productMap[productId] =
+            (productMap[productId] || 0) + (item.quantity || 0);
+        }
       });
 
       // Top customer
       if (invoice.customerName) {
         customerMap[invoice.customerName] =
-          (customerMap[invoice.customerName] || 0) + invoice.totalAmount;
+          (customerMap[invoice.customerName] || 0) +
+          (invoice.totalAmount || 0);
       }
     });
 
@@ -79,7 +88,7 @@ exports.rebuildDashboardStats = async (req, res) => {
 
     // ===== TOP SELLING PRODUCT =====
     let topSellingProduct = null;
-    if (Object.keys(productMap).length) {
+    if (Object.keys(productMap).length > 0) {
       const topProductId = Object.keys(productMap).reduce((a, b) =>
         productMap[a] > productMap[b] ? a : b
       );
@@ -91,7 +100,7 @@ exports.rebuildDashboardStats = async (req, res) => {
 
     // ===== TOP CUSTOMER =====
     let topCustomer = null;
-    if (Object.keys(customerMap).length) {
+    if (Object.keys(customerMap).length > 0) {
       const customer = Object.keys(customerMap).reduce((a, b) =>
         customerMap[a] > customerMap[b] ? a : b
       );
@@ -123,8 +132,6 @@ exports.rebuildDashboardStats = async (req, res) => {
         : null;
 
     // ===== SAVE / UPDATE =====
-    const stat = await DashboardStat.findOne();
-
     const payload = {
       totalProducts,
       activeProducts,
@@ -146,6 +153,8 @@ exports.rebuildDashboardStats = async (req, res) => {
       updatedAt: new Date(),
     };
 
+    const stat = await DashboardStat.findOne();
+
     if (stat) {
       await DashboardStat.updateOne({ _id: stat._id }, payload);
     } else {
@@ -163,6 +172,7 @@ exports.rebuildDashboardStats = async (req, res) => {
     });
   }
 };
+
 
 /**
  * ================= STAFF + ADMIN DASHBOARD =================
